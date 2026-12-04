@@ -4,7 +4,7 @@
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
-| Do first | weekend (evening rough cut) | solo | Vanilla JS, DOM grid, JSON data | Pawnbarian, Shotgun King, Slay the Spire |
+| Active | weekend (evening rough cut) | solo | Vanilla JS, DOM grid, JSON data | Pawnbarian, Shotgun King, Slay the Spire |
 
 **Kill if:** after 5 runs you always take the same form and never think about which move to spend.
 
@@ -142,17 +142,17 @@ Starting pool (from the Pawnbuilder note): **8 pawn, 2 rook, 2 bishop, 2 knight,
 
 | Issue | Status |
 |---|---|
-| MVP | Do first |
-| Initiative bar | Do first |
-| Abilities: Light, Heavy, Echo, Shatter | Next |
-| First 3 extra enemy pieces | Next |
-| Slay the Spire-style map | Next |
-| Shop: buy, remove (cost rises as pool shrinks), heal | Next |
-| Terracotta look + morph afterimage | Next |
-| Elements: first 2 themes | Later |
-| Curses and tier-2 abilities | Later |
-| Relics | Later |
-| Peasant/Noble starting pool | Later |
+| MVP | Active |
+| Initiative bar | Active |
+| Abilities: Light, Heavy, Echo, Shatter | Pending |
+| First 3 extra enemy pieces | Pending |
+| Slay the Spire-style map | Pending |
+| Shop: buy, remove (cost rises as pool shrinks), heal | Pending |
+| Terracotta look + morph afterimage | Pending |
+| Elements: first 2 themes | Not planned |
+| Curses and tier-2 abilities | Not planned |
+| Relics | Not planned |
+| Peasant/Noble starting pool | Not planned |
 
 ## 7. Inspiration
 
