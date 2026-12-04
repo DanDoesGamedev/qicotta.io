@@ -1,7 +1,7 @@
 {
-  "title": "New Game",
-  "tag": "Genre · browser",
-  "detail": "One sentence that sells the game on the hub card.",
+  "title": "Qicotta",
+  "tag": "Roguelike deckbuilder · browser",
+  "detail": "Shapeshift a terracotta statue through an underworld temple. Every card is a chess-like form.",
   "status": "wip",
   "order": 100
 }
