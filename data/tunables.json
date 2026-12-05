@@ -1,4 +1,10 @@
 {
-  "background": "#070b18",
-  "accent": "#22d3ee"
+  "background": "#120d0a",
+  "accent": "#d9a441",
+  "board_size": 6,
+  "hand_size": 3,
+  "hearts": 3,
+  "draft_choices": 3,
+  "spawn_rows": 3,
+  "morph_ms": 180
 }

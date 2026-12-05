@@ -1,0 +1,7 @@
+[
+  { "id": "outskirts", "name": "Jungle Outskirts",
+    "rooms": [2, 2, 3, 3, 4],
+    "enemy_table": { "soldier": 5, "archer": 3, "chariot": 2 },
+    "boss": "general", "boss_escort": ["soldier", "soldier"],
+    "base_forms": ["pawn", "knight", "bishop", "rook", "king"] }
+]

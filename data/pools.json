@@ -1,0 +1,5 @@
+[
+  { "id": "default", "name": "Statue",
+    "forms": ["pawn", "pawn", "pawn", "pawn", "pawn", "pawn", "pawn", "pawn",
+              "rook", "rook", "bishop", "bishop", "knight", "knight", "queen", "king"] }
+]

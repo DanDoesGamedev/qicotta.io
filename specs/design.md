@@ -131,12 +131,12 @@ Starting pool (from the Pawnbuilder note): **8 pawn, 2 rook, 2 bishop, 2 knight,
 
 ## 5. MVP (first build)
 
-- [ ] 6x6 DOM grid; one player piece that morphs
-- [ ] Starting pool from `pools.json`; hand of 3; cede button
-- [ ] 3 enemy types with intent markers (all act at end of turn for now)
-- [ ] Hit-or-capture rule, hearts, HP
-- [ ] Capture-to-draft: pick 1 of 3 from destroyed pieces
-- [ ] 5 rooms then a boss; win/lose screen
+- [x] 6x6 DOM grid; one player piece that morphs
+- [x] Starting pool from `pools.json`; hand of 3; cede button
+- [x] 3 enemy types with intent markers (all act at end of turn for now)
+- [x] Hit-or-capture rule, hearts, HP
+- [x] Capture-to-draft: pick 1 of 3 from destroyed pieces
+- [x] 5 rooms then a boss; win/lose screen
 
 ## 6. Roadmap
 

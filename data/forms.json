@@ -1,0 +1,20 @@
+[
+  { "id": "pawn",   "name": "Pawn",   "glyph": "♙", "cost": 1, "text": "Steps up. Hits diagonally up.",
+    "move":   { "dirs": "up",       "range": 1, "slide": true },
+    "attack": { "dirs": "up_diag",  "range": 1, "slide": true, "dmg": 1 }, "abilities": [], "element": null },
+  { "id": "knight", "name": "Knight", "glyph": "♘", "cost": 2, "text": "Jumps in an L. Hits where it lands.",
+    "move":   { "dirs": "knight",   "range": 1, "slide": false },
+    "attack": { "dirs": "knight",   "range": 1, "slide": false, "dmg": 1 }, "abilities": [], "element": null },
+  { "id": "king",   "name": "King",   "glyph": "♔", "cost": 2, "text": "One square any way.",
+    "move":   { "dirs": "all",      "range": 1, "slide": true },
+    "attack": { "dirs": "all",      "range": 1, "slide": true, "dmg": 1 }, "abilities": [], "element": null },
+  { "id": "bishop", "name": "Bishop", "glyph": "♗", "cost": 3, "text": "Slides diagonally.",
+    "move":   { "dirs": "diagonal", "range": 8, "slide": true },
+    "attack": { "dirs": "diagonal", "range": 8, "slide": true, "dmg": 1 }, "abilities": [], "element": null },
+  { "id": "rook",   "name": "Rook",   "glyph": "♖", "cost": 3, "text": "Slides straight.",
+    "move":   { "dirs": "cardinal", "range": 8, "slide": true },
+    "attack": { "dirs": "cardinal", "range": 8, "slide": true, "dmg": 1 }, "abilities": [], "element": null },
+  { "id": "queen",  "name": "Queen",  "glyph": "♕", "cost": 5, "text": "Slides any way.",
+    "move":   { "dirs": "all",      "range": 8, "slide": true },
+    "attack": { "dirs": "all",      "range": 8, "slide": true, "dmg": 1 }, "abilities": [], "element": null }
+]

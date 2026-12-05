@@ -1,0 +1,14 @@
+[
+  { "id": "soldier", "name": "Clay Soldier", "glyph": "S", "hp": 1, "speed": 4, "text": "Hits the square next to it.",
+    "move":   { "dirs": "all",      "range": 1, "slide": true },
+    "attack": { "dirs": "cardinal", "range": 1, "slide": true, "dmg": 1 }, "draft_form": "pawn" },
+  { "id": "archer",  "name": "Clay Archer",  "glyph": "A", "hp": 1, "speed": 5, "text": "Shoots a diagonal line.",
+    "move":   { "dirs": "cardinal", "range": 1, "slide": true },
+    "attack": { "dirs": "diagonal", "range": 8, "slide": true, "dmg": 1 }, "draft_form": "bishop" },
+  { "id": "chariot", "name": "Chariot",      "glyph": "C", "hp": 2, "speed": 6, "text": "Charges a straight line.",
+    "move":   { "dirs": "cardinal", "range": 3, "slide": true },
+    "attack": { "dirs": "cardinal", "range": 8, "slide": true, "dmg": 1 }, "draft_form": "rook" },
+  { "id": "general", "name": "Terracotta General", "glyph": "G", "hp": 4, "speed": 5, "boss": true, "text": "Fires along any line.",
+    "move":   { "dirs": "all",      "range": 1, "slide": true },
+    "attack": { "dirs": "all",      "range": 8, "slide": true, "dmg": 1 }, "draft_form": "queen" }
+]
