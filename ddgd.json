@@ -2,7 +2,30 @@
   "title": "Qicotta",
   "tag": "Roguelike deckbuilder · browser",
   "detail": "Shapeshift a terracotta statue through an underworld temple. Every card is a chess-like form.",
-  "status": "wip",
+  "status": "live",
   "version": "0.2",
-  "order": 100
+  "order": 100,
+  "shots": {
+    "steps": [
+      {
+        "wait": 600
+      },
+      {
+        "press": "1"
+      },
+      {
+        "wait": 400
+      }
+    ],
+    "between": [
+      {
+        "press": "Escape"
+      },
+      {
+        "press": "2"
+      }
+    ],
+    "count": 2,
+    "every": 500
+  }
 }
