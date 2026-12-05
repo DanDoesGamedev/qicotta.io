@@ -20,3 +20,10 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-05 | Tests: `npm test` (node --test), run by the deploy workflow | Rules must stay testable | |
 | 2026-12-05 | Baseline: a greedy bot that never dodges wins 110 of 200 seeds. Probably too easy; revisit after initiative | Playtest marker | |
 | 2026-12-05 | Checked at 390×844 touch and 1280×800: no sideways scroll, all targets ≥44px. Keys 1–3, C and Esc are extras; no desktop-only features | CLAUDE.md mobile rule | |
+| 2026-12-05 | Initiative resolves after your action: your move or hit lands first, then the cost fills every bar | You can dodge with the same move that sets enemies off | |
+| 2026-12-05 | Acting resets a bar to 0. A mid-turn actor can refill and act again in the same round; bars carry over between rounds; "acted this round" resets each round | Follows issue #3 literally; expensive turns get punished twice | |
+| 2026-12-05 | Simultaneous fills act in board order: top row first, then left to right | Issue #3 rule; covered by a test | |
+| 2026-12-05 | Bar sizes: Soldier 4, Archer 5, General 5, Chariot 6. Costs: Pawn 1, Knight 2, King 2, Bishop 3, Rook 3, Queen 5 | A queen sets off most enemies; a pawn never does on its own | |
+| 2026-12-05 | Selecting a form rings the enemies it would set off; you get a red ring when standing on a hit square | Makes the timing decision readable without a tooltip | |
+| 2026-12-05 | Greedy no-dodge bot: 131/200 wins with initiative (110 without). Not a difficulty signal for humans; needs a real playtest | Playtest marker | |
+| 2026-12-05 | Initiative UI checked at 390×844 touch and 1280×800; no desktop-only features | CLAUDE.md mobile rule | |

@@ -55,6 +55,7 @@
     .piece { position: relative; z-index: 1; display: grid; place-items: center; width: 82%; aspect-ratio: 1; }
     .player { background: var(--jade); color: var(--soot); border-radius: 50%; font-size: .8em; font-variant-emoji: text; box-shadow: 0 0 14px 2px #4fa58a99; }
     .player.morph { animation: morph var(--morph) ease-out; }
+    .player.in-danger { box-shadow: 0 0 0 4px var(--danger), 0 0 14px 4px #d2452f99; }
     @keyframes morph { from { opacity: 0; transform: scale(.8); } }
     .enemy { background: var(--soot); color: var(--clay-lt); border-radius: 50%; font-size: .62em; font-weight: 700; }
     .enemy.boss { box-shadow: 0 0 0 3px var(--ochre); }
@@ -64,6 +65,11 @@
               display: grid; place-items: center; font-size: .5em; font-weight: 700; border-radius: 2px;
               background: var(--ochre); color: var(--soot); }
     .intent.attack { background: var(--danger); color: var(--text); }
+    /* Initiative bar: fills as you spend forms; full = the enemy acts now */
+    .bar { position: absolute; left: 10%; right: 10%; bottom: -14%; height: 6px; background: var(--soot); outline: 1px solid var(--clay-dk); }
+    .bar b { display: block; height: 100%; background: var(--ochre); }
+    .will-act { box-shadow: 0 0 0 3px var(--ochre); animation: pulse 900ms ease-in-out infinite alternate; }
+    @keyframes pulse { to { box-shadow: 0 0 0 5px #d9a44166; } }
 
     #info { min-height: 2.6em; margin: 8px 0 6px; color: var(--muted); font-size: 15px; line-height: 1.3; }
     #hand { display: flex; gap: 8px; }
@@ -73,6 +79,7 @@
     .card .g { font-size: 30px; line-height: 1; color: var(--ochre); font-variant-emoji: text; }
     .card .nm { font-size: 15px; font-weight: 600; }
     .card .tx { font-size: 12px; color: var(--muted); text-align: center; }
+    .card .cost { font-size: 12px; font-weight: 600; color: var(--ochre); }
     .card[aria-pressed="true"] { border-color: var(--jade); box-shadow: 0 0 0 2px var(--jade); }
     .card.dead { opacity: .5; }
     .card:focus-visible, button:focus-visible, .quit:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
@@ -104,7 +111,7 @@
     <div id="hand" aria-label="Your forms"></div>
     <div class="row">
       <button id="cede" class="btn">Cede turn</button>
-      <span class="hint">Pick a form, then a square. Red stripes get hit when enemies act.</span>
+      <span class="hint">Pick a form, then a square. Each form's cost fills enemy bars; a full bar acts at once. Red stripes get hit.</span>
     </div>
   </main>
   <div id="overlay" hidden></div>

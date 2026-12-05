@@ -94,6 +94,40 @@ test('same seed, same run', () => {
   assert.deepEqual(a.hand, b.hand);
 });
 
+const acts = (s, e) => s.events.filter(v => v.type === 'act' && v.uid === e.uid).length;
+
+test('initiative: a 1-cost pawn barely moves the bars', () => {
+  const s = setup({ x: 2, y: 5, hand: ['pawn', 'king'], enemies: [['soldier', 5, 0]] });
+  play(s, 0, 2, 4);
+  assert.equal(s.enemies[0].init, 1);
+  assert.equal(acts(s, s.enemies[0]), 0);
+});
+
+test('initiative: a queen sets an enemy off mid-turn, and it does not act again on cede', () => {
+  const s = setup({ x: 2, y: 5, hand: ['queen', 'pawn'], enemies: [['soldier', 5, 0]] });
+  const e = s.enemies[0];
+  play(s, 0, 2, 3);
+  assert.equal(acts(s, e), 1, 'acted mid-turn');
+  assert.equal(e.init, 0, 'bar reset');
+  assert.equal(s.hand.length, 1, 'your turn continues');
+  cede(s);
+  assert.equal(acts(s, e), 1, 'no second act at end of turn');
+  assert.equal(e.acted, false, 'flags reset for the next round');
+});
+
+test('initiative: enemies that never filled their bar act when you cede', () => {
+  const s = setup({ x: 2, y: 5, hand: ['pawn'], enemies: [['chariot', 5, 0]] });
+  cede(s);
+  assert.equal(acts(s, s.enemies[0]), 1);
+});
+
+test('initiative: simultaneous fills act in board order, top-left first', () => {
+  const s = setup({ x: 2, y: 5, hand: ['queen', 'pawn'], enemies: [['soldier', 0, 1], ['soldier', 5, 0]] });
+  const [lower, upper] = s.enemies;
+  play(s, 0, 2, 3);
+  assert.deepEqual(s.events.filter(v => v.type === 'act').map(v => v.uid), [upper.uid, lower.uid]);
+});
+
 // A greedy bot plays whole runs: catches crashes and stuck states.
 function bot(seed) {
   const s = newRun(data, t, seed);

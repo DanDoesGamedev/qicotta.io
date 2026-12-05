@@ -161,8 +161,22 @@ export function play(s, handIndex, x, y) {
     }
   }
   if (checkClear(s)) return true;
+
+  // Initiative: the form's cost fills every enemy's bar. A full bar acts now (board order, top-left first).
+  for (const e of s.enemies) e.init += f.cost;
+  for (const e of boardOrder(s.enemies.filter(e => e.init >= enemyDef(s, e).speed))) {
+    act(s, e);
+    if (s.phase !== 'play') return true;
+  }
+
   if (!s.hand.length) endTurn(s);
   return true;
+}
+
+// What playing this form would do to each bar: uids of enemies it would set off.
+export function wouldTrigger(s, formId) {
+  const cost = formById(s, formId).cost;
+  return s.enemies.filter(e => e.init + cost >= enemyDef(s, e).speed).map(e => e.uid);
 }
 
 export function cede(s) {

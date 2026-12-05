@@ -1,5 +1,5 @@
 // DOM view and input. All rules live in rules.js; content lives in data/*.json.
-import { newRun, targets, play, cede, pickDraft, formById, enemyDef, enemyAt, isBossRoom } from './rules.js';
+import { newRun, targets, play, cede, pickDraft, formById, enemyDef, enemyAt, isBossRoom, wouldTrigger } from './rules.js';
 
 const load = f => fetch(`data/${f}.json`).then(r => r.json());
 const [forms, enemies, pools, worlds, t] = await Promise.all(['forms', 'enemies', 'pools', 'worlds', 'tunables'].map(load));
@@ -36,13 +36,14 @@ function intentBadge(e) {
 function describe(e) {
   const def = enemyDef(s, e);
   const what = e.intent.type === 'attack' ? 'attacks the red squares' : e.intent.type === 'move' ? 'moves to the dashed square' : 'waits';
-  return `${def.name} · ${e.hp} HP · ${def.text} Next: ${what}.`;
+  return `${def.name} · ${e.hp} HP · ${def.text} Bar ${e.init}/${def.speed}. Next: ${what}.`;
 }
 
 function render() {
   const n = t.board_size;
   const formId = sel !== null ? s.hand[sel] : null;
   const tg = formId ? targets(s, formId) : { moves: [], attacks: [] };
+  const triggers = formId ? wouldTrigger(s, formId) : [];
   const danger = [], dest = [];
   for (const e of s.enemies) {
     if (e.intent.type === 'attack') danger.push(...e.intent.squares);
@@ -73,6 +74,7 @@ function render() {
       p.className = 'piece player';
       p.textContent = (f ? f.glyph : '◆') + TEXT;
       if (s.player.form !== lastForm) p.classList.add('morph');
+      if (has(danger, x, y)) p.classList.add('in-danger');
       b.append(p);
       label += `, you${f ? ` (${f.name})` : ''}`;
     }
@@ -80,10 +82,12 @@ function render() {
     if (e) {
       const def = enemyDef(s, e), [kind, sym] = intentBadge(e);
       const p = document.createElement('span');
-      p.className = `piece enemy${def.boss ? ' boss' : ''}`;
-      p.innerHTML = `${def.glyph}<span class="hp">${'<i></i>'.repeat(e.hp)}</span><span class="intent ${kind}">${sym}</span>`;
+      const fill = Math.min(100, Math.round(e.init / def.speed * 100));
+      p.className = `piece enemy${def.boss ? ' boss' : ''}${triggers.includes(e.uid) ? ' will-act' : ''}`;
+      p.innerHTML = `${def.glyph}<span class="hp">${'<i></i>'.repeat(e.hp)}</span><span class="intent ${kind}">${sym}</span>`
+        + `<span class="bar" title="Initiative ${e.init}/${def.speed}"><b style="width:${fill}%"></b></span>`;
       b.append(p);
-      label += `, ${def.name} ${e.hp} HP`;
+      label += `, ${def.name} ${e.hp} HP, initiative ${e.init} of ${def.speed}${triggers.includes(e.uid) ? ', acts if you play this' : ''}`;
     }
     if (has(danger, x, y)) label += ', danger';
     b.setAttribute('aria-label', label);
@@ -99,7 +103,7 @@ function render() {
     const c = document.createElement('button');
     c.className = 'card' + (opts.moves.length + opts.attacks.length ? '' : ' dead');
     c.setAttribute('aria-pressed', String(sel === i));
-    c.innerHTML = `<span class="g">${f.glyph}${TEXT}</span><span class="nm">${i + 1}. ${f.name}</span><span class="tx">${f.text}</span>`;
+    c.innerHTML = `<span class="g">${f.glyph}${TEXT}</span><span class="nm">${i + 1}. ${f.name}</span><span class="cost">Cost ${f.cost}</span><span class="tx">${f.text}</span>`;
     c.onclick = () => { sel = sel === i ? null : i; note = ''; render(); };
     return c;
   }));
@@ -122,7 +126,7 @@ function renderOverlay() {
     for (const id of s.offers) {
       const f = formById(s, id), c = document.createElement('button');
       c.className = 'card';
-      c.innerHTML = `<span class="g">${f.glyph}${TEXT}</span><span class="nm">${f.name}</span><span class="tx">${f.text}</span>`;
+      c.innerHTML = `<span class="g">${f.glyph}${TEXT}</span><span class="nm">${f.name}</span><span class="cost">Cost ${f.cost}</span><span class="tx">${f.text}</span>`;
       c.onclick = () => { pickDraft(s, id); sel = null; render(); };
       row.append(c);
     }

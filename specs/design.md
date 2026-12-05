@@ -142,8 +142,8 @@ Starting pool (from the Pawnbuilder note): **8 pawn, 2 rook, 2 bishop, 2 knight,
 
 | Issue | Status |
 |---|---|
-| MVP | Active |
-| Initiative bar | Active |
+| MVP | Done |
+| Initiative bar | Done |
 | Abilities: Light, Heavy, Echo, Shatter | Pending |
 | First 3 extra enemy pieces | Pending |
 | Slay the Spire-style map | Pending |
