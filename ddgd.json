@@ -3,5 +3,6 @@
   "tag": "Roguelike deckbuilder · browser",
   "detail": "Shapeshift a terracotta statue through an underworld temple. Every card is a chess-like form.",
   "status": "wip",
+  "version": "0.2",
   "order": 100
 }

@@ -27,3 +27,4 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-05 | Selecting a form rings the enemies it would set off; you get a red ring when standing on a hit square | Makes the timing decision readable without a tooltip | |
 | 2026-12-05 | Greedy no-dodge bot: 131/200 wins with initiative (110 without). Not a difficulty signal for humans; needs a real playtest | Playtest marker | |
 | 2026-12-05 | Initiative UI checked at 390×844 touch and 1280×800; no desktop-only features | CLAUDE.md mobile rule | |
+| 2026-12-05 | `version: "0.2"` in `ddgd.json`; hub `/ddgd-version.js` shows tiny "Title v0.2" bottom-right while playing. Checked at 1440×900 and 390×844 touch: no sideways scroll, no overlap | Dan: version every game. Rule: live 1.0, wip/with repo 0.2, other 0.1 | |
