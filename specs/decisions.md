@@ -29,3 +29,4 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-05 | Initiative UI checked at 390×844 touch and 1280×800; no desktop-only features | CLAUDE.md mobile rule | |
 | 2026-12-05 | `version: "0.2"` in `ddgd.json`; hub `/ddgd-version.js` shows tiny "Title v0.2" bottom-right while playing. Checked at 1440×900 and 390×844 touch: no sideways scroll, no overlap | Dan: version every game. Rule: live 1.0, wip/with repo 0.2, other 0.1 | |
 | 2026-12-05 | Status set to live; shots block uses key presses (1, Esc, 2) to select forms | Clicks timed out on some random deals; keys can't. Hub capture has no seed | Dan |
+| 2026-12-05 | Back to wip: off the carousel, page still deployed for dev and the board. Rework raised as #13 (Into the Breach meets Shotgun King) | Dan unhappy with visuals, level look, pool, telegraphs, loop, readability | #13 |
